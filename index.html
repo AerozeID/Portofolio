@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="print.css" media="print" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <main class="app-layout">
+    <!-- Kolom Kiri: Formulir Editor -->
+    <section class="editor-panel">
+      <div class="editor-topbar">
+        <h1>Edit Portofolio</h1>
+        <span id="save-status" class="save-badge">● Draf tersimpan</span>
+      </div>
+
+      <div class="editor-tabs" role="tablist" aria-label="Kategori Editor">
+        <button type="button" class="editor-tab active" data-tab="tab-content">Data &amp; Isi</button>
+        <button type="button" class="editor-tab" data-tab="tab-design">Desain &amp; Ikon</button>
+      </div>
+
+      <!-- TAB 1: DATA & ISI -->
+      <div id="tab-content" class="tab-panel active">
+        <div class="form-group">
+          <label for="input-photo">Foto Profil (Opsional)</label>
+          <input type="file" id="input-photo" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-name">Nama Lengkap</label>
+          <input type="text" id="input-name" placeholder="Contoh: Andi Pratama" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-role">Profesi / Headline</label>
+          <input type="text" id="input-role" placeholder="Contoh: Junior Web Developer" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-contact">Kontak (Email / LinkedIn / IG)</label>
+          <input type="text" id="input-contact" placeholder="Contoh: andi@email.com • linkedin.com/in/andi" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-about">Tentang Saya</label>
+          <textarea id="input-about" rows="3" placeholder="Ceritakan singkat tentang diri dan keahlianmu..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="input-education">Pendidikan (1 baris = 1 item, pakai tanda |)</label>
+          <textarea id="input-education" rows="3" placeholder="SMK / SMA / Universitas | Jurusan &amp; Tahun"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="input-experience">Pengalaman / Organisasi (1 baris = 1 item, pakai tanda |)</label>
+          <textarea id="input-experience" rows="3" placeholder="Panitia / Magang / Freelance | Ringkasan peran"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="input-skills">Keahlian (pisahkan dengan koma)</label>
+          <input type="text" id="input-skills" placeholder="Contoh: HTML, CSS, JavaScript, Canva" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-projects">Proyek / Pengalaman (1 baris = 1 item, pakai tanda |)</label>
+          <textarea id="input-projects" rows="4" placeholder="Website Toko Kopi | Membuat landing page responsif&#10;Desain Poster Event | Membuat materi promosi kampus"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: DESAIN & IKON -->
+      <div id="tab-design" class="tab-panel">
+        <div class="form-group">
+          <label for="input-template">Pilih Template</label>
+          <select id="input-template">
+            <option value="template-minimal">Minimalist (Bersih &amp; Klasik)</option>
+            <option value="template-modern">Modern (Aksen Biru &amp; Tegas)</option>
+          </select>
+        </div>
+
+        <div class="form-group customizer-box">
+          <label>Atur Template Sendiri</label>
+
+          <div class="customizer-row">
+            <label for="input-accent-color">Warna Aksen</label>
+            <input type="color" id="input-accent-color" value="#1e3a8a" />
+          </div>
+
+          <div class="customizer-row">
+            <label for="input-photo-shape">Bentuk Foto</label>
+            <select id="input-photo-shape">
+              <option value="50%">Lingkaran</option>
+              <option value="14px">Sudut Bulat</option>
+              <option value="0px">Kotak Tegas</option>
+            </select>
+          </div>
+
+          <div class="customizer-row">
+            <label for="input-font-size">Ukuran Teks</label>
+            <select id="input-font-size">
+              <option value="13px">Compact (Muat Banyak)</option>
+              <option value="14px" selected>Standar</option>
+              <option value="15px">Besar</option>
+            </select>
+          </div>
+
+          <div class="section-order-list">
+            <span class="sub-label">Urutan Bagian</span>
+            <div class="order-item" data-section-id="sec-about">
+              <span>Tentang Saya</span>
+              <div class="order-btns">
+                <button type="button" class="btn-move-up" title="Naikkan">↑</button>
+                <button type="button" class="btn-move-down" title="Turunkan">↓</button>
+              </div>
+            </div>
+            <div class="order-item" data-section-id="sec-skills">
+              <span>Keahlian</span>
+              <div class="order-btns">
+                <button type="button" class="btn-move-up" title="Naikkan">↑</button>
+                <button type="button" class="btn-move-down" title="Turunkan">↓</button>
+              </div>
+            </div>
+            <div class="order-item" data-section-id="sec-education">
+              <span>Pendidikan</span>
+              <div class="order-btns">
+                <button type="button" class="btn-move-up" title="Naikkan">↑</button>
+                <button type="button" class="btn-move-down" title="Turunkan">↓</button>
+              </div>
+            </div>
+            <div class="order-item" data-section-id="sec-experience">
+              <span>Pengalaman</span>
+              <div class="order-btns">
+                <button type="button" class="btn-move-up" title="Naikkan">↑</button>
+                <button type="button" class="btn-move-down" title="Turunkan">↓</button>
+              </div>
+            </div>
+            <div class="order-item" data-section-id="sec-projects">
+              <span>Proyek &amp; Pengalaman</span>
+              <div class="order-btns">
+                <button type="button" class="btn-move-up" title="Naikkan">↑</button>
+                <button type="button" class="btn-move-down" title="Turunkan">↓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-floating-image">Tambah Gambar / Ikon Bebas</label>
+          <input type="file" id="input-floating-image" accept="image/*" />
+          <div class="quick-icons" aria-label="Pilihan ikon perusahaan">
+            <button type="button" class="icon-preset-btn" data-brand="gmail">✉ Gmail</button>
+            <button type="button" class="icon-preset-btn" data-brand="whatsapp">💬 WhatsApp</button>
+            <button type="button" class="icon-preset-btn" data-brand="linkedin">in LinkedIn</button>
+            <button type="button" class="icon-preset-btn" data-brand="github">🐙 GitHub</button>
+            <button type="button" class="icon-preset-btn" data-brand="instagram">📷 Instagram</button>
+            <button type="button" class="icon-preset-btn" data-brand="website">🌐 Website</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" id="btn-download-pdf">Unduh PDF</button>
+        <button type="button" id="btn-print">Print</button>
+        <button type="button" id="btn-reset">Reset</button>
+      </div>
+
+      <p class="helper-note">
+        Tips: Data tersimpan otomatis di browser ini. Untuk PDF dengan teks paling tajam, tombol <strong>Print</strong> juga bisa dipilih lalu pakai <em>Save as PDF</em>.
+      </p>
+    </section>
+
+    <!-- Kolom Kanan: Pratinjau Portofolio (Ukuran A4) -->
+    <section class="preview-panel">
+      <article id="portfolio-preview" class="a4-sheet template-minimal">
+        <div id="floating-layer" class="floating-layer"></div>
+        <header class="portfolio-header">
+          <img id="preview-photo" class="profile-photo hidden" src="" alt="Foto Profil" />
+          <div class="header-text">
+            <h2 id="preview-name">Andi Pratama</h2>
+            <p id="preview-role">Junior Web Developer</p>
+            <p id="preview-contact" class="contact-line">andi@email.com • linkedin.com/in/andi</p>
+          </div>
+        </header>
+
+        <section id="sec-about" class="portfolio-section">
+          <h3>Tentang Saya</h3>
+          <p id="preview-about">
+            Mahasiswa/fresh graduate yang antusias membangun tampilan web yang rapi, cepat, dan mudah digunakan.
+          </p>
+        </section>
+
+        <section id="sec-skills" class="portfolio-section">
+          <h3>Keahlian</h3>
+          <div id="preview-skills" class="skills-list">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+          </div>
+        </section>
+
+        <section id="sec-education" class="portfolio-section">
+          <h3>Pendidikan</h3>
+          <div id="preview-education" class="projects-list">
+            <div class="project-item">
+              <strong>Sekolah / Kampus</strong>
+              <p>Jurusan / Fokus utama • Tahun aktif</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-experience" class="portfolio-section">
+          <h3>Pengalaman</h3>
+          <div id="preview-experience" class="projects-list">
+            <div class="project-item">
+              <strong>Pengalaman / Organisasi</strong>
+              <p>Peran dan kontribusi singkat.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-projects" class="portfolio-section">
+          <h3>Proyek &amp; Pengalaman</h3>
+          <div id="preview-projects" class="projects-list">
+            <div class="project-item">
+              <strong>Website Toko Kopi</strong>
+              <p>Membuat tampilan halaman utama yang responsif dan mudah diakses di HP.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

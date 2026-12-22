@@ -1,0 +1,75 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+body {
+  background: #ffffff;
+  padding: 0;
+  margin: 0;
+}
+
+.editor-panel {
+  display: none !important;
+}
+
+.app-layout {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+.preview-panel {
+  padding: 0;
+  margin: 0;
+  display: block;
+  background: #ffffff;
+}
+
+.a4-sheet {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: auto;
+  padding: 14mm 16mm;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.floating-layer {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+}
+
+.floating-item {
+  display: flex !important;
+  position: absolute !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.floating-brand-svg {
+  width: 28px !important;
+  height: 28px !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+.floating-brand-svg * {
+  visibility: visible !important;
+}
+
+.floating-remove-btn {
+  display: none !important;
+}
