@@ -190,7 +190,8 @@ function saveDraft() {
         type: el.dataset.type || "icon",
         value: el.dataset.value || "",
         x: parseInt(el.style.left, 10) || 48,
-        y: parseInt(el.style.top, 10) || 48
+        y: parseInt(el.style.top, 10) || 48,
+        size: parseInt(el.dataset.size, 10) || 44
       });
     });
   }
@@ -223,10 +224,21 @@ function saveDraft() {
 }
 
 let activeDragItem = null;
+let activeResizeItem = null;
 let dragOffsetX = 0;
 let dragOffsetY = 0;
+let resizeStartX = 0;
+let resizeStartSize = 44;
 
-function createFloatingItem({ type, value, x = 48, y = 48 }) {
+function applyFloatingSize(item, newSize) {
+  const clamped = Math.min(Math.max(24, Math.round(newSize)), 180);
+  item.dataset.size = String(clamped);
+  item.style.width = `${clamped}px`;
+  item.style.height = `${clamped}px`;
+  item.style.setProperty("--item-size", `${clamped}px`);
+}
+
+function createFloatingItem({ type, value, x = 48, y = 48, size = 44 }) {
   if (!floatingLayer) return;
 
   const item = document.createElement("div");
@@ -235,6 +247,7 @@ function createFloatingItem({ type, value, x = 48, y = 48 }) {
   item.dataset.value = value;
   item.style.left = `${x}px`;
   item.style.top = `${y}px`;
+  applyFloatingSize(item, size);
 
   if (type === "image") {
     const img = document.createElement("img");
@@ -261,10 +274,46 @@ function createFloatingItem({ type, value, x = 48, y = 48 }) {
     saveDraft();
   });
 
+  const resizeBtn = document.createElement("button");
+  resizeBtn.type = "button";
+  resizeBtn.className = "floating-resize-btn";
+  resizeBtn.title = "Geser untuk perbesar / perkecil";
+  resizeBtn.textContent = "⤢";
+
   item.appendChild(removeBtn);
+  item.appendChild(resizeBtn);
+
+  resizeBtn.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    activeResizeItem = item;
+    resizeStartX = e.clientX;
+    resizeStartSize = parseInt(item.dataset.size, 10) || 44;
+    item.classList.add("resizing");
+    resizeBtn.setPointerCapture(e.pointerId);
+  });
+
+  resizeBtn.addEventListener("pointermove", (e) => {
+    if (activeResizeItem !== item) return;
+    const deltaX = e.clientX - resizeStartX;
+    applyFloatingSize(item, resizeStartSize + deltaX);
+  });
+
+  const stopResize = (e) => {
+    if (activeResizeItem === item) {
+      item.classList.remove("resizing");
+      activeResizeItem = null;
+      if (resizeBtn.hasPointerCapture && resizeBtn.hasPointerCapture(e.pointerId)) {
+        resizeBtn.releasePointerCapture(e.pointerId);
+      }
+      saveDraft();
+    }
+  };
+
+  resizeBtn.addEventListener("pointerup", stopResize);
+  resizeBtn.addEventListener("pointercancel", stopResize);
 
   item.addEventListener("pointerdown", (e) => {
-    if (e.target === removeBtn) return;
+    if (e.target === removeBtn || e.target === resizeBtn) return;
     const itemRect = item.getBoundingClientRect();
 
     activeDragItem = item;
