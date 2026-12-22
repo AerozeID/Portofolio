@@ -73,3 +73,7 @@ body {
 .floating-remove-btn {
   display: none !important;
 }
+
+.floating-resize-btn {
+  display: none !important;
+}
