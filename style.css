@@ -1,4 +1,6 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -27,499 +29,6 @@ body {
   padding: 20px;
   border-radius: 10px;
   border: 1px solid #e5e7eb;
-}
-
-.editor-panel h1 {
-  font-size: 20px;
-  margin-bottom: 16px;
-}
-
-.form-group {
-  margin-bottom: 14px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: #374151;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 9px 11px;
-  font-size: 14px;
-  font-family: inherit;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #2563eb;
-}
-
-.action-buttons {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.action-buttons button {
-  flex: 1;
-  padding: 10px 12px;
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-#btn-download-pdf {
-  background-color: #2563eb;
-  color: #ffffff;
-}
-
-#btn-print {
-  background-color: #e5e7eb;
-  color: #111827;
-}
-
-/* Area Pratinjau Kanan */
-.preview-panel {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.a4-sheet {
-  width: 794px;
-  min-height: 980px;
-  background: #ffffff;
-  padding: 36px 44px;
-  border-radius: 0;
-  border: none;
-}
-
-.portfolio-header {
-  border-bottom: 2px solid #111827;
-  padding-bottom: 14px;
-  margin-bottom: 22px;
-}
-
-#preview-name {
-  font-size: 28px;
-  margin-bottom: 4px;
-}
-
-#preview-role {
-  font-size: 15px;
-  color: #4b5563;
-}
-
-.portfolio-section h3 {
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-}
-
-.portfolio-section p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: #374151;
-  white-space: pre-line;
-}
-
-/* Responsif jika layar sempit */
-@media (max-width: 860px) {
-  .app-layout {
-    flex-direction: column;
-  }
-
-  .editor-panel {
-    width: 100%;
-  }
-
-  .a4-sheet {
-    padding: 24px;
-    min-height: auto;
-  }
-}
-
-.contact-line {
-  font-size: 13px;
-  color: #4b5563;
-  margin-top: 6px;
-}
-
-.portfolio-section {
-  margin-bottom: 20px;
-}
-
-.skills-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-tag {
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.project-item strong {
-  display: block;
-  font-size: 14px;
-  color: #111827;
-  margin-bottom: 2px;
-}
-
-.project-item p {
-  font-size: 13.5px;
-  color: #374151;
-}
-
-/* Input pilihan template */
-.form-group select {
-  width: 100%;
-  padding: 9px 11px;
-  font-size: 14px;
-  font-family: inherit;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background-color: #ffffff;
-}
-
-/* Tata letak header dengan foto */
-.portfolio-header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.profile-photo {
-  width: 128px;
-  height: 128px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #cbd5e1;
-  flex-shrink: 0;
-}
-
-.hidden {
-  display: none;
-}
-
-/* Gaya Template Modern */
-.template-modern .portfolio-header {
-  background-color: #1e3a8a;
-  color: #ffffff;
-  border-bottom: none;
-  padding: 24px;
-  border-radius: 8px;
-}
-
-.template-modern #preview-name {
-  color: #ffffff;
-}
-
-.template-modern #preview-role,
-.template-modern .contact-line {
-  color: #dbeafe;
-}
-
-.template-modern .profile-photo {
-  border-color: #93c5fd;
-}
-
-.template-modern .portfolio-section h3 {
-  color: #1e3a8a;
-  border-left: 4px solid #2563eb;
-  padding-left: 10px;
-}
-
-.template-modern .skill-tag {
-  background-color: #1e3a8a;
-  color: #ffffff;
-  border-color: #1e3a8a;
-}
-
-#btn-reset {
-  flex: 0 0 auto;
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-#btn-reset:hover {
-  background-color: #fecaca;
-}
-
-.helper-note {
-  width: 100%;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #6b7280;
-  margin-top: 10px;
-}
-
-.quick-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-.icon-preset-btn {
-  padding: 5px 9px;
-  font-size: 12px;
-  background-color: #f8fafc;
-  color: #1f2937;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.icon-preset-btn:hover {
-  background-color: #eff6ff;
-  border-color: #2563eb;
-}
-
-/* Pastikan kanvas A4 menjadi acuan posisi geser */
-.a4-sheet {
-  position: relative;
-  overflow: hidden;
-}
-
-.floating-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.floating-item {
-  position: absolute;
-  top: 40px;
-  left: 40px;
-  pointer-events: auto;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  padding: 4px;
-  border: 1px dashed transparent;
-  border-radius: 8px;
-}
-
-.floating-item:hover,
-.floating-item.dragging {
-  border-color: #2563eb;
-  background-color: rgba(255, 255, 255, 0.75);
-}
-
-.floating-item.dragging {
-  cursor: grabbing;
-}
-
-.floating-item img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  display: block;
-  pointer-events: none;
-}
-
-.floating-item .floating-emoji {
-  font-size: 36px;
-  line-height: 1;
-  display: block;
-  pointer-events: none;
-}
-
-.floating-item .floating-brand-svg {
-  width: 38px;
-  height: 38px;
-  display: block;
-  pointer-events: none;
-}
-
-.floating-remove-btn {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 20px;
-  height: 20px;
-  border: none;
-  border-radius: 50%;
-  background-color: #dc2626;
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 20px;
-  text-align: center;
-  cursor: pointer;
-  display: none;
-}
-
-.floating-item:hover .floating-remove-btn {
-  display: block;
-}
-
-.portfolio-section p,
-.project-item,
-.project-item strong,
-.project-item p,
-.contact-line {
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.a4-sheet {
-  --accent-color: #1e3a8a;
-  --photo-radius: 50%;
-  --base-font-size: 14px;
-  display: flex;
-  flex-direction: column;
-  font-size: var(--base-font-size);
-}
-
-.portfolio-header {
-  order: -1;
-}
-
-.profile-photo {
-  border-radius: var(--photo-radius);
-}
-
-.template-modern .portfolio-header {
-  background-color: var(--accent-color);
-}
-
-.template-modern .portfolio-section h3,
-.template-minimal .portfolio-section h3 {
-  color: var(--accent-color);
-}
-
-.template-modern .portfolio-section h3 {
-  border-left-color: var(--accent-color);
-}
-
-.template-modern .skill-tag {
-  background-color: var(--accent-color);
-  border-color: var(--accent-color);
-}
-
-.customizer-box {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 10px;
-}
-
-.customizer-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.customizer-row label {
-  margin-bottom: 0;
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
-.customizer-row select {
-  width: auto;
-  min-width: 140px;
-  padding: 5px 8px;
-  font-size: 12.5px;
-}
-
-.customizer-row input[type="color"] {
-  width: 44px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  cursor: pointer;
-  background: none;
-}
-
-.section-order-list {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed #cbd5e1;
-}
-
-.sub-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #475569;
-  margin-bottom: 6px;
-}
-
-.order-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12.5px;
-  padding: 4px 6px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 5px;
-  margin-bottom: 5px;
-}
-
-.order-btns {
-  display: flex;
-  gap: 4px;
-}
-
-.order-btns button {
-  padding: 2px 7px;
-  font-size: 12px;
-  background: #f1f5f9;
-  color: #1e293b;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.order-btns button:hover {
-  background: #e2e8f0;
-}
-
-.a4-sheet {
-  display: flex !important;
-  flex-direction: column !important;
-}
-
-.floating-layer {
-  order: -2;
-}
-
-.portfolio-header {
-  order: -1;
-}
-
-.portfolio-section {
-  width: 100%;
 }
 
 .editor-topbar {
@@ -588,8 +97,467 @@ body {
   margin-bottom: 10px;
 }
 
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
 .form-group input[type="text"],
+.form-group input[type="file"],
 .form-group textarea,
 .form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
   margin-top: 4px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.action-buttons button {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#btn-download-pdf {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+#btn-print {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+#btn-reset {
+  flex: 0 0 auto;
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+#btn-reset:hover {
+  background-color: #fecaca;
+}
+
+.helper-note {
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b7280;
+  margin-top: 10px;
+}
+
+.quick-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.icon-preset-btn {
+  padding: 5px 9px;
+  font-size: 12px;
+  background-color: #f8fafc;
+  color: #1f2937;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icon-preset-btn:hover {
+  background-color: #eff6ff;
+  border-color: #2563eb;
+}
+
+/* Customizer */
+.customizer-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.customizer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.customizer-row label {
+  margin-bottom: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.customizer-row select {
+  width: auto;
+  min-width: 140px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  margin-top: 0;
+}
+
+.customizer-row input[type="color"] {
+  width: 44px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  cursor: pointer;
+  background: none;
+}
+
+.section-order-list {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.sub-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 4px 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.order-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.order-btns button {
+  padding: 2px 7px;
+  font-size: 12px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.order-btns button:hover {
+  background: #e2e8f0;
+}
+
+/* Area Pratinjau Kanan */
+.preview-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.a4-sheet {
+  --accent-color: #1e3a8a;
+  --photo-radius: 50%;
+  --base-font-size: 14px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 794px;
+  min-height: 980px;
+  background: #ffffff;
+  padding: 36px 44px;
+  border-radius: 0;
+  border: none;
+  font-size: var(--base-font-size);
+}
+
+.portfolio-header {
+  order: -1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.profile-photo {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: var(--photo-radius);
+  border: 3px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+#preview-name {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+#preview-role {
+  font-size: 15px;
+  color: #4b5563;
+}
+
+.contact-line {
+  font-size: 13px;
+  color: #4b5563;
+  margin-top: 6px;
+}
+
+.portfolio-section {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.portfolio-section h3 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.portfolio-section p {
+  font-size: 1em;
+  line-height: 1.65;
+  color: #374151;
+  white-space: pre-line;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-item strong {
+  display: block;
+  font-size: 14px;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.project-item p {
+  font-size: 13.5px;
+  color: #374151;
+}
+
+.portfolio-section p,
+.project-item,
+.project-item strong,
+.project-item p,
+.contact-line {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Gaya Template Modern & Customizer */
+.template-modern .portfolio-header {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-bottom: none;
+  padding: 24px;
+  border-radius: 8px;
+}
+
+.template-modern #preview-name {
+  color: #ffffff;
+}
+
+.template-modern #preview-role,
+.template-modern .contact-line {
+  color: #dbeafe;
+}
+
+.template-modern .profile-photo {
+  border-color: #93c5fd;
+}
+
+.template-modern .portfolio-section h3,
+.template-minimal .portfolio-section h3 {
+  color: var(--accent-color);
+}
+
+.template-modern .portfolio-section h3 {
+  border-left: 4px solid var(--accent-color);
+  padding-left: 10px;
+}
+
+.template-modern .skill-tag {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+/* Elemen Mengambang (Drag & Resize) */
+.floating-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.floating-item {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  padding: 4px;
+  border: 1px dashed transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+}
+
+.floating-item:hover,
+.floating-item.dragging,
+.floating-item.resizing {
+  border-color: #2563eb;
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.floating-item.dragging,
+.floating-item.resizing {
+  cursor: grabbing;
+  z-index: 20;
+}
+
+.floating-item img,
+.floating-item .floating-brand-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.floating-item .floating-emoji {
+  font-size: calc(var(--item-size, 44px) * 0.72);
+  line-height: 1;
+  display: block;
+  pointer-events: none;
+}
+
+.floating-remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  display: none;
+  z-index: 25;
+}
+
+.floating-item:hover .floating-remove-btn {
+  display: block;
+}
+
+.floating-resize-btn {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid #1e3a8a;
+  background-color: #ffffff;
+  color: #1e3a8a;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: nwse-resize;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 25;
+}
+
+.floating-item:hover .floating-resize-btn,
+.floating-item.resizing .floating-resize-btn,
+.floating-item.dragging .floating-resize-btn {
+  opacity: 1;
+}
+
+/* Responsif jika layar sempit */
+@media (max-width: 860px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .editor-panel {
+    width: 100%;
+  }
+
+  .a4-sheet {
+    padding: 24px;
+    min-height: auto;
+  }
 }
